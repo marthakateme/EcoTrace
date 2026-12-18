@@ -1,0 +1,10 @@
+.vercel
+.env*
+EcoTrace-Android.apk
+*.sqlite3
+__pycache__/
+*.py[cod]
+.dart_tool/
+build/
+node_modules/
+dist/
