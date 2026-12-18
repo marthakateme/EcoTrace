@@ -180,7 +180,13 @@ Without the define the app talks to the deployed API (`https://ecotrace-api-sr9f
 
 The app bar account controls adapt to the device: the three vertical dots (⋮) overflow menu - holding the profile and **Sign out** - appears only in the Android app on screens narrower than 600 dp. On wider Android layouts, and on the Flutter web build, the profile and the **Sign out** button are shown inline in the app bar instead (labelled button when the screen is wide enough, icon-only when it is not).
 
-### 8.4 Verifying a full cycle locally
+### 8.4 Deploying the web system to Render
+
+Create a Render Blueprint from this repository's `main` branch. The root `render.yaml` provisions the Django API, React static site, and PostgreSQL database; the web build reads the API host from the API service. Set `ECOTRACE_ADMIN_PHONE` and `ECOTRACE_ADMIN_PASSWORD` in the API service's private environment. Until both are set, the API starts without creating an administrator and logs that setup was skipped.
+
+The Blueprint uses Render's free Postgres plan for testing. Free databases expire after 30 days and are deleted after a further 14-day recovery period, so upgrade the database or export its data before then if keeping the deployment.
+
+### 8.5 Verifying a full cycle locally
 
 1. Sign in as the **consumer**, log items and request a pickup.
 2. Sign in as the **collector** - the pickup appears under Available (same town); claim, enter the measured weight, then enter the one-time code the consumer receives with that weight to mark it COLLECTED → IN_TRANSIT.
